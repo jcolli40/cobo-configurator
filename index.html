@@ -440,6 +440,8 @@
   .guide { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; display: grid; place-items: center; padding: 32px 20px; }
   :root:not([data-step="intro"]) .guide { display: none; }
   html[data-step="intro"], html[data-step="intro"] body { overflow: hidden; }
+  /* the Start screen is always plain white: a saved design's wall color (or a scanned wall) must not tint it */
+  [data-v8][data-step="intro"] #stage canvas { visibility: hidden; }
   .g-in { width: min(520px, 100%); display: grid; gap: 18px; text-align: center; }
   .g-kick { margin: 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
   .guide h1 { margin: 0; font-size: clamp(26px, 5vw, 34px); line-height: 1.15; letter-spacing: -.01em; text-transform: none; }
@@ -2339,6 +2341,6 @@
   if (!ok) document.getElementById('no3d').hidden = false;
   window.__coboNo3d = !ok;
 })();</script>
-<script type="module" src="./js/main.js?v=202611102040" onerror="window.dispatchEvent(new ErrorEvent('error', { message: 'main.js failed to load' }))"></script>
+<script type="module" src="./js/main.js?v=202612031040" onerror="window.dispatchEvent(new ErrorEvent('error', { message: 'main.js failed to load' }))"></script>
 </body>
 </html>
